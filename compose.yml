@@ -8,10 +8,11 @@ services:
     tty: true
     working_dir: /workspace
     environment:
-      - CLAUDE_CONFIG_DIR=/claude-config
+      - CLAUDE_CONFIG_DIR=/claude-data/config
+      - ANTHROPIC_CONFIG_DIR=/claude-data/anthropic
     volumes:
       - .:/workspace
-      - claude-data:/claude-config
+      - claude-data:/claude-data
     profiles:
       - tools
 
