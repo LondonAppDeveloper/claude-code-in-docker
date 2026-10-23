@@ -1,0 +1,19 @@
+services:
+  claude:
+    build:
+      context: .
+      dockerfile: docker/claude/Dockerfile
+    command: claude
+    stdin_open: true
+    tty: true
+    working_dir: /workspace
+    environment:
+      - CLAUDE_CONFIG_DIR=/claude-config
+    volumes:
+      - .:/workspace
+      - claude-data:/claude-config
+    profiles:
+      - tools
+
+volumes:
+  claude-data:
